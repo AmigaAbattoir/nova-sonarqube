@@ -1,0 +1,8 @@
+{
+  "index.ignored_file_patterns" : [
+    "Ignore"
+  ],
+  "workspace.art_style" : 1,
+  "workspace.color" : 14,
+  "workspace.name" : "Sonarqube Extension"
+}

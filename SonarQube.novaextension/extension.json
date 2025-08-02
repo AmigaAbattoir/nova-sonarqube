@@ -1,0 +1,33 @@
+{
+	"identifier": "com.abattoirsoftware.SonarQube",
+	"name": "SonarQube",
+	"organization": "Abattoir Software",
+	"description": "Add SonarQube linting to Nova",
+	"version": "0.0.1",
+	"categories": ["issues"],
+
+	"main": "main.js",
+
+	"activationEvents": [ "*" ],
+
+	"entitlements": {
+		"filesystem": "readwrite", "process": true, "requests": true
+	},
+
+	"configWorkspace": [
+		{
+			"key": "sonarqube.enabled",
+			"title": "Enable SonarQube checks",
+			"type": "boolean",
+			"default": true,
+			"description": "Use this to toggle on or off scanning for issues"
+		},
+		{
+			"key": "sonarqube.projectToken",
+			"title": "Project Token",
+			"type": "string",
+			"placeholder": "*Required",
+			"description": "This is the token to acces your project"
+		}
+	]
+}
