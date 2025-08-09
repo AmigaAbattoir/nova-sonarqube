@@ -32,14 +32,27 @@
 			},
 			{"separator": true},
 			{
+				"title": "Open Dashboard",
+				"when": "sqScannerWorkSet",
+				"command": "sonarqube.open.dashboard"
+			},
+			{
+				"title": "Open Server",
+				"when": "sqScannerWorkSet",
+				"command": "sonarqube.open.server"
+			},
+			{"separator": true},
+			{
 				"title": "Toggle active",
 				"paletteTitle": "SonarQube - Toggle active",
 				"state": "sqActive",
+				"when": "sqScannerWorkSet",
 				"command": "sonarqube.active.toggle"
 			},
 			{"separator": true},
 			{
 				"title": "Set project token",
+				"when": "sqScannerWorkSet",
 				"paletteTitle": "SonarQube - Set project token",
 				"command": "sonarqube.token.set"
 			},

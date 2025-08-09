@@ -8,6 +8,7 @@ var sqConfig = {};
 var sqScanEnabled = false;
 
 // States
+var sqScannerWorkSet = false;
 var sqTokenSet = false;
 var sqActive = false;
 
@@ -25,6 +26,10 @@ exports.activate = function() {
 	nova.commands.register("sonarqube.token.clear", () => { return clearProjectToken(); });
 
 	nova.commands.register("sonarqube.active.toggle", () => { return toggleActive(); });
+
+	nova.commands.register("sonarqube.open.dashboard", () => { return openDashboardURL(); });
+
+	nova.commands.register("sonarqube.open.server", () => { return openServerURL(); });
 }
 
 exports.deactivate = function() {
@@ -45,6 +50,10 @@ exports.doSonarQubeScan = function() {
 	// });
 	// process.start();
 }
+
+function openDashboardURL() { nova.openURL(sqConfig["dashboardUrl"] ); }
+
+function openServerURL() { nova.openURL(sqConfig["serverUrl"] ); }
 
 /**
  * Changes the project's enable setting
@@ -154,6 +163,8 @@ class SonarQubeIssuesProvider {
 			console.log(" [== SonarQube Constructor ==]");
 		}
 
+		sqScannerWorkSet = false;
+
 		// ---- Setup to watch configs for changes and restart if needed ----
 		nova.workspace.config.onDidChange("sonarqube.enabled", function() { restartSonarQube(); });
 
@@ -177,6 +188,8 @@ class SonarQubeIssuesProvider {
 							sqConfig[key.trim()] = rest.join("=").trim();
 						}
 					}
+
+					sqScannerWorkSet = true;
 
 					sqScanEnabled = true;
 					sqTokenSet = false;
@@ -214,6 +227,9 @@ class SonarQubeIssuesProvider {
 				console.log(" [== SonarQube - Disabled with project setting. Don't do anything! ==]");
 			}
 		}
+
+		// If we got a scannerwork folder, let's set a context that the menu can use to show the dashboard
+		nova.workspace.context.set("sqScannerWorkSet", sqScannerWorkSet);
 	}
 
 	provideIssues(editor) {
