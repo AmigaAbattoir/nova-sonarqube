@@ -1,11 +1,29 @@
-**SonarQube** highlights issues from a SonarQube scan in Nova's **Issues** sidebar and the editor gutter:
+# SonarQube for Nova
+
+A simple Panic Nova extension that integrates with SonarQube to flag code issues in files you have open.
+
+## Features
+
+- **Issues** - Shows issues from SonarQube projects for opened files
+
+- **Sequre Token Storage** - Stores your SonarQube access token in the macOS Keychain for ease and security
+
+## Current Limitations
+
+- **Open Files Only** - Right now, it only checks open file for issues. (Full project analysis is not yet implemented).
 
 ## Requirements
 
-A ".scannerwork" folder
+- A running SonarQube server (local or remote)
 
-### Configuration
+- A value SonarQube token
 
-To configure global preferences, open **Extensions → Extension Library...** then select SonarQube's **Preferences** tab.
+- A ".scannerwork" folder in your workspace's root
 
-You can also configure preferences on a per-project basis in **Project → Project Settings...**
+  The .scannerwork folder is generated when you run the SonarQube Scanner on your project. This extension reads that folder to configure how to communicate with the server.
+
+## Roadmap
+
+- Support for displaying issues within the entire workspace
+
+- Possibly sidebar with more options to rescan, bulk set issues, or show more info

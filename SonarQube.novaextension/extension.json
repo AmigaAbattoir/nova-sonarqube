@@ -21,13 +21,34 @@
 			"type": "boolean",
 			"default": true,
 			"description": "Use this to toggle on or off scanning for issues"
-		},
-		{
-			"key": "sonarqube.projectToken",
-			"title": "Project Token",
-			"type": "string",
-			"placeholder": "*Required",
-			"description": "This is the token to acces your project"
 		}
-	]
+	],
+
+	"commands": {
+		"extensions": [
+			{
+				"title": "Restart SonarQube",
+				"command": "sonarqube.restart"
+			},
+			{"separator": true},
+			{
+				"title": "Toggle active",
+				"paletteTitle": "SonarQube - Toggle active",
+				"state": "sqActive",
+				"command": "sonarqube.active.toggle"
+			},
+			{"separator": true},
+			{
+				"title": "Set project token",
+				"paletteTitle": "SonarQube - Set project token",
+				"command": "sonarqube.token.set"
+			},
+			{
+				"title": "Clear project token",
+				"paletteTitle": "SonarQube - Clear project token",
+				"command": "sonarqube.token.clear",
+				"when": "sqTokenSet"
+			}
+		]
+	}
 }

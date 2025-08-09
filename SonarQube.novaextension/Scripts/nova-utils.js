@@ -16,7 +16,7 @@
  */
 exports.showNotification = function(title, body, closeButtonName = "", requestIdAddition = "") {
 	//if (nova.inDevMode()) {
-		let request = new NotificationRequest("ant-nova-message"+requestIdAddition);
+		let request = new NotificationRequest("sonarqube-nova-message"+requestIdAddition);
 
 		request.title = nova.localize(title);
 		request.body = nova.localize(body);
